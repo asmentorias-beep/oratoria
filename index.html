@@ -1,0 +1,403 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>A|S Mentorias · Amanda Schurnovski — Comunicação, Oratória e Liderança</title>
+<meta name="description" content="Programas de comunicação, turmas presenciais em Cajamar, livro Uma Legião de Líderes e podcast Mentes que Lideram — As Protagonistas, com Amanda Schurnovski.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Work+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@1,500;1,600&display=swap" rel="stylesheet">
+<style>
+:root{--creme:#FFF1DD;--marrom:#372B20;--terra:#DB734D;--branco:#FFFDF8}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Work Sans',sans-serif;background:var(--creme);color:var(--marrom);line-height:1.65}
+em{font-family:'Playfair Display',serif;font-style:italic;color:var(--terra)}
+a{color:inherit}
+.wrap{max-width:1080px;margin:0 auto;padding:0 22px}
+header{position:sticky;top:0;background:rgba(255,241,221,.94);backdrop-filter:blur(6px);border-bottom:1px solid #ead9bd;z-index:10}
+nav{display:flex;align-items:center;justify-content:space-between;padding:10px 0;gap:14px;flex-wrap:wrap}
+nav img{height:42px}
+nav .links{display:flex;gap:18px;flex-wrap:wrap;font-size:.92rem;font-weight:500;align-items:center}
+nav .links a{text-decoration:none}
+.btn{display:inline-block;background:var(--terra);color:#fff;text-decoration:none;font-weight:600;padding:13px 26px;border-radius:999px;border:none;cursor:pointer;font-size:1rem;font-family:inherit}
+.btn.sec{background:transparent;color:var(--marrom);border:1.5px solid var(--marrom)}
+section{padding:72px 0}
+.pill{display:inline-block;background:#fff;border:1px solid #ead9bd;border-radius:999px;padding:5px 16px;font-size:.8rem;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--terra)}
+h1{font-size:clamp(2.4rem,6vw,4rem);line-height:1.08;margin:18px 0}
+h2{font-size:clamp(1.9rem,4.5vw,2.7rem);line-height:1.15;margin:16px 0 14px}
+h3{font-size:1.25rem;margin-bottom:8px}
+p{max-width:62ch}
+.hero{display:grid;grid-template-columns:1.15fr .85fr;gap:44px;align-items:center;padding-top:56px}
+.hero img{width:100%;height:520px;object-fit:cover;object-position:center top;border-radius:26px}
+.hero .cta{display:flex;gap:14px;flex-wrap:wrap;margin-top:28px}
+.slogan{margin-top:22px;font-size:.95rem;opacity:.8}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:22px;margin-top:34px}
+.card{background:var(--branco);border:1px solid #ead9bd;border-radius:22px;padding:28px}
+.card .tag{font-size:.78rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--terra)}
+.split{display:grid;grid-template-columns:1fr 1fr;gap:44px;align-items:center}
+.split img{width:100%;height:460px;object-fit:cover;object-position:top;border-radius:26px}
+ul.check{list-style:none;margin-top:16px}
+ul.check li{padding-left:28px;position:relative;margin-bottom:10px}
+ul.check li::before{content:"✓";position:absolute;left:0;color:var(--terra);font-weight:700}
+.dark{background:var(--marrom);color:var(--creme)}
+.dark .card{background:#443627;border-color:#5a4832;color:var(--creme)}
+.confirmar{background:#f7e3c8;color:var(--marrom);border:1.5px dashed var(--terra);border-radius:14px;padding:14px 18px;margin-top:16px;font-size:.95rem}
+.card-foto{width:100%;height:200px;object-fit:cover;object-position:center 30%;border-radius:14px;margin-bottom:16px}
+.local-foto{width:100%;height:190px;object-fit:cover;object-position:center 55%;border-radius:14px;margin-bottom:16px}
+.protagonistas-fotos{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px;margin-top:32px}
+.protagonistas-fotos img{width:100%;height:260px;object-fit:cover;object-position:center 30%;border-radius:18px}
+.galeria{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px;margin-top:32px}
+.galeria img{width:100%;height:280px;object-fit:cover;object-position:top;border-radius:18px}
+.depo .quem{margin-top:14px;font-weight:600;font-size:.9rem;color:var(--terra)}
+.preco{font-size:2.6rem;font-weight:700}
+.podcast-top{display:grid;grid-template-columns:1.2fr .8fr;gap:44px;align-items:center}
+.logo-podcast{width:100%;max-width:380px;justify-self:center;border-radius:26px;box-shadow:0 18px 44px rgba(0,0,0,.28)}
+.foto-podcast{height:360px!important}
+form{background:var(--branco);border:1px solid #ead9bd;border-radius:22px;padding:30px;margin-top:30px;display:grid;gap:16px}
+label{font-weight:600;font-size:.92rem;display:grid;gap:6px}
+input,select,textarea{font-family:inherit;font-size:1rem;padding:12px 14px;border:1.5px solid #dcc7a4;border-radius:12px;background:#fff;color:var(--marrom);width:100%}
+fieldset{border:1.5px solid #dcc7a4;border-radius:12px;padding:14px 16px;display:grid;gap:10px}
+legend{font-weight:600;font-size:.92rem;padding:0 6px}
+.radio-opcoes{display:flex;gap:22px;flex-wrap:wrap}
+.radio-opcoes label{display:flex;align-items:center;gap:8px;font-weight:500}
+.radio-opcoes input{width:auto;accent-color:var(--terra)}
+.local-opcoes{display:grid;gap:12px}
+.local-opcoes label{display:flex;align-items:flex-start;gap:10px;font-weight:500;line-height:1.45}
+.local-opcoes input{width:auto;margin-top:5px;accent-color:var(--terra);flex:0 0 auto}
+.campo-ajuda{font-size:.88rem;font-weight:400;opacity:.8}
+details{background:var(--branco);border:1px solid #ead9bd;border-radius:16px;padding:18px 22px;margin-top:12px}
+summary{font-weight:600;cursor:pointer}
+footer{background:var(--marrom);color:var(--creme);padding:52px 0;text-align:center}
+footer img{height:64px;margin-bottom:14px}
+footer a{color:var(--terra)}
+@media(max-width:760px){.hero,.split,.podcast-top{grid-template-columns:1fr}.logo-podcast{max-width:320px}.hero img,.split img{height:400px}section{padding:52px 0}}
+
+/* carrosséis */
+.carrossel{position:relative;margin-top:32px}
+.carrossel-trilho{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-behavior:smooth;padding:4px 2px 14px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.carrossel-trilho::-webkit-scrollbar{display:none}
+.carrossel-trilho>*{flex:0 0 calc((100% - 32px)/3);scroll-snap-align:start}
+.carrossel .depo{display:flex;flex-direction:column}
+.carrossel .depo .quem{margin-top:auto;padding-top:14px}
+.carrossel-nav{display:flex;align-items:center;justify-content:center;gap:16px;margin-top:6px}
+.carrossel-btn{width:44px;height:44px;border-radius:50%;border:1.5px solid var(--terra);background:var(--branco);color:var(--terra);font-size:1.25rem;line-height:1;cursor:pointer;font-family:inherit}
+.carrossel-btn:hover{background:var(--terra);color:#fff}
+.carrossel-pontos{display:flex;gap:8px}
+.carrossel-ponto{width:10px;height:10px;border-radius:50%;border:none;background:#dcc7a4;cursor:pointer;padding:0}
+.carrossel-ponto.ativo{background:var(--terra)}
+.foto-post{position:relative;border-radius:18px;overflow:hidden;height:340px;background:var(--marrom)}
+.foto-post img{width:100%;height:100%;object-fit:cover;object-position:center 25%;display:block}
+.foto-post figcaption{position:absolute;left:0;right:0;bottom:0;padding:44px 18px 16px;background:linear-gradient(transparent,rgba(55,43,32,.92));color:var(--creme);display:flex;flex-direction:column;gap:8px;align-items:flex-start}
+.foto-post .selo{position:absolute;top:14px;right:14px;background:rgba(255,241,221,.92);color:var(--marrom);font-weight:700;font-size:.78rem;letter-spacing:.06em;padding:4px 11px;border-radius:999px}
+.foto-post .titulo-post{background:var(--terra);color:#fff;font-weight:700;font-size:.82rem;letter-spacing:.07em;text-transform:uppercase;padding:5px 14px;border-radius:999px;transform:rotate(-1.5deg)}
+.foto-post .legenda-post{font-family:'Playfair Display',serif;font-style:italic;font-size:1.12rem;line-height:1.3}
+.logo-investimento{width:100%;max-width:340px;justify-self:center;border-radius:26px;box-shadow:0 18px 44px rgba(0,0,0,.28)}
+@media(max-width:900px){.carrossel-trilho>*{flex-basis:calc((100% - 16px)/2)}}
+@media(max-width:620px){.carrossel-trilho>*{flex-basis:86%}.foto-post{height:380px}}
+</style>
+</head>
+<body>
+<header><div class="wrap"><nav>
+<img src="assets/logo.png" alt="A|S Mentorias">
+<div class="links">
+<a href="#sobre">Sobre</a><a href="#turmas">Turmas presenciais</a><a href="#programas">Programas</a>
+<a href="#eventos">Eventos</a><a href="#livro">Livro</a><a href="#podcast">Podcast</a>
+<a class="btn" style="padding:9px 20px" href="#inscricao">Quero me inscrever</a>
+</div></nav></div></header>
+
+<div class="wrap"><section class="hero">
+<div>
+<span class="pill">Oratória · Posicionamento · Liderança</span>
+<h1>Sua voz merece <em>ser ouvida.</em></h1>
+<p>Programas de comunicação com Amanda Schurnovski para quem tem o que dizer e quer dizer com clareza, presença e confiança. Turmas presenciais em Cajamar, mentorias, livro e podcast: escolha o caminho que combina com você.</p>
+<div class="cta"><a class="btn" href="#turmas">Ver turmas presenciais</a><a class="btn sec" href="#podcast">Contar minha história</a></div>
+<p class="slogan">“Cultivando mentes, lapidando palavras, forjando futuros.” · Atendimento presencial em Alphaville e Cajamar.</p>
+</div>
+<img src="assets/hero.jpg" alt="Amanda Schurnovski">
+</section></div>
+
+<section id="sobre"><div class="wrap split">
+<img src="assets/metodo.jpg" alt="Amanda palestrando sobre os 3 Cs">
+<div>
+<span class="pill">Quem vai caminhar com você</span>
+<h2>Amanda <em>Schurnovski</em></h2>
+<p>Fundadora da A|S Mentorias, mentora de comunicação, presença e carreira. Há mais de 13 anos em sala de aula, formo profissionais e equipes em comunicação, liderança e presença executiva. Eu também já fui a pessoa mais tímida e perdi oportunidades por me silenciar; hoje ajudo pessoas a darem vez à própria voz e ocuparem o espaço que já é delas.</p>
+<h3 style="margin-top:24px">O método: os 3 Cs</h3>
+<ul class="check">
+<li><strong>Clareza</strong> — organize qualquer fala para ser entendida de primeira.</li>
+<li><strong>Conexão</strong> — fale para pessoas, não para a plateia imaginária.</li>
+<li><strong>Convencimento</strong> — sustente sua ideia com presença e intenção.</li>
+</ul>
+<ul class="check">
+<li>Mentora licenciada pelo Instituto Brasileiro de Mentoring</li>
+<li>Membra da Sociedade Brasileira de PNL (SBPNL)</li>
+<li>Formada em Letras e Educação Física, com pós-graduações em Ensino de Línguas e Neuropsicopedagogia</li>
+<li>Coautora do livro “Uma Legião de Líderes”</li>
+</ul>
+</div></div></section>
+
+<section id="turmas" class="dark"><div class="wrap">
+<span class="pill">Turmas presenciais · Cajamar</span>
+<h2>Presencial, de manhã, <em>em turma.</em></h2>
+<p>Dois programas presenciais em Cajamar no início de 2027, em 10 dias úteis cada um, no período da manhã. Entre na lista de interesse pelo WhatsApp e receba as informações completas assim que forem confirmadas.</p>
+<div class="grid">
+<div class="card">
+<span class="tag">21/01 a 03/02/2027 · manhã</span>
+<h3>Jovens em Ascensão</h3>
+<p>Para quem se formou agora no ensino médio e quer começar a vida adulta falando com segurança: apresentação pessoal, entrevistas, pitch e liderança. Responsáveis podem fazer o pedido de inscrição.</p>
+<div class="confirmar">Inscrições em breve. Quem estiver na lista de interesse recebe local, horário e investimento em primeira mão.</div>
+<p style="margin-top:18px"><a class="btn" href="https://wa.me/5511965283606?text=Ol%C3%A1%2C%20Amanda!%20Quero%20entrar%20na%20lista%20de%20interesse%20da%20turma%20Jovens%20em%20Ascens%C3%A3o%20(21%2F01%20a%2003%2F02%2F2027%2C%20manh%C3%A3%2C%20Cajamar).">Entrar na lista de interesse</a></p>
+</div>
+<div class="card">
+<span class="tag">15/02 a 26/02/2027 · manhã</span>
+<h3>Primeira em Voz</h3>
+<p>Para mulheres que querem perder o medo de falar em público e ocupar o próprio espaço com clareza, conexão e convencimento, em grupo, porque empreender e liderar não precisa ser solitário.</p>
+<div class="confirmar">Inscrições em breve. Quem estiver na lista de interesse recebe local, horário e investimento em primeira mão.</div>
+<p style="margin-top:18px"><a class="btn" href="https://wa.me/5511965283606?text=Ol%C3%A1%2C%20Amanda!%20Quero%20entrar%20na%20lista%20de%20interesse%20da%20turma%20Primeira%20em%20Voz%20(15%20a%2026%2F02%2F2027%2C%20manh%C3%A3%2C%20Cajamar).">Entrar na lista de interesse</a></p>
+</div>
+</div></div></section>
+
+<section id="programas"><div class="wrap">
+<span class="pill">Programas</span>
+<h2>Qual caminho <em>é o seu?</em></h2>
+<p>Além das turmas presenciais, a A|S Mentorias tem programas por objetivo. Envie seu pedido de interesse e eu indico o melhor caminho para o seu momento.</p>
+<div class="grid">
+<div class="card"><span class="tag">Comunicação</span><h3>Oratória e presença</h3><p>Para profissionais e líderes que querem ser vistos e ouvidos com confiança em reuniões, apresentações e palcos.</p></div>
+<div class="card"><img class="card-foto" src="assets/in-company.jpg" alt="Treinamento in-company de comunicação em Alphaville"><span class="tag">Empresas</span><h3>Treinamento in-company</h3><p>Comunicação e atendimento para equipes, com prática ao vivo e devolutivas, no formato da sua empresa.</p></div>
+<div class="card"><span class="tag">Individual</span><h3>Mentoria</h3><p>Acompanhamento individual de comunicação, carreira e posicionamento, com atenção total ao seu objetivo.</p></div>
+</div>
+<p style="margin-top:26px"><a class="btn" href="#inscricao">Tenho interesse</a></p>
+</div></section>
+
+<section id="eventos"><div class="wrap">
+<span class="pill">Eventos e comunidade</span>
+<h2>Grandes conexões começam <em>ao redor de uma mesa.</em></h2>
+<p>Encontros com mulheres empreendedoras, cafés, jantares, formações e o evento de comunicação e vendas em parceria com a Isales: uma comunidade que cresce junta, sem concorrência, com apoio e indicação mútuas. Novos encontros são anunciados no Instagram <a href="https://www.instagram.com/asmentorias.oficial">@asmentorias.oficial</a>.</p>
+<div class="carrossel" data-carrossel><div class="carrossel-trilho">
+<figure class="foto-post"><img src="assets/galeria1.jpg" alt="Evento com mulheres empreendedoras" loading="lazy"><span class="selo">A|S MENTORIAS</span><figcaption><span class="titulo-post">Encontro</span><span class="legenda-post">Grandes conexões ao redor da mesa</span></figcaption></figure>
+<figure class="foto-post"><img src="assets/galeria2.jpg" alt="Encontro do grupo de mulheres" loading="lazy"><span class="selo">A|S MENTORIAS</span><figcaption><span class="titulo-post">Grupo de mulheres</span><span class="legenda-post">Crescemos juntas, sem concorrência</span></figcaption></figure>
+<figure class="foto-post"><img src="assets/galeria3.jpg" alt="Mulheres escrevendo em formação" loading="lazy"><span class="selo">A|S MENTORIAS</span><figcaption><span class="titulo-post">Formação</span><span class="legenda-post">Mãos na massa: prática e escrita</span></figcaption></figure>
+<figure class="foto-post"><img src="assets/galeria4.jpg" alt="Empreendedoras destaque com troféus" loading="lazy"><span class="selo">A|S MENTORIAS</span><figcaption><span class="titulo-post">Reconhecimento</span><span class="legenda-post">Empreendedoras destaque</span></figcaption></figure>
+<figure class="foto-post"><img src="assets/galeria5.jpg" alt="Encontro do grupo de mulheres empreendedoras" loading="lazy"><span class="selo">A|S MENTORIAS</span><figcaption><span class="titulo-post">Encontro</span><span class="legenda-post">Comunidade que se apoia e se indica</span></figcaption></figure>
+<figure class="foto-post"><img src="assets/galeria6.jpg" alt="Grupo de mulheres com o livro Uma Legião de Líderes" loading="lazy"><span class="selo">A|S MENTORIAS</span><figcaption><span class="titulo-post">Uma Legião de Líderes</span><span class="legenda-post">Histórias que inspiram outras mulheres</span></figcaption></figure>
+<figure class="foto-post"><img src="assets/galeria7.jpg" alt="Turma de treinamento de comunicação" loading="lazy"><span class="selo">A|S MENTORIAS</span><figcaption><span class="titulo-post">Turma</span><span class="legenda-post">Treinamento de comunicação</span></figcaption></figure>
+<figure class="foto-post"><img src="assets/galeria8.jpg" alt="Turma de evento de comunicação e vendas em parceria com a Isales" loading="lazy"><span class="selo">A|S MENTORIAS</span><figcaption><span class="titulo-post">Evento Isales</span><span class="legenda-post">Comunicação e vendas em parceria</span></figcaption></figure>
+<figure class="foto-post"><img src="assets/galeria9.jpg" alt="Participantes de evento de comunicação e vendas" loading="lazy"><span class="selo">A|S MENTORIAS</span><figcaption><span class="titulo-post">Evento Isales</span><span class="legenda-post">Perguntas que viram aprendizado</span></figcaption></figure>
+<figure class="foto-post"><img src="assets/galeria10.jpg" alt="Turma em dinâmica A Escada da Conexão" loading="lazy"><span class="selo">A|S MENTORIAS</span><figcaption><span class="titulo-post">Dinâmica</span><span class="legenda-post">A Escada da Conexão</span></figcaption></figure>
+<figure class="foto-post"><img src="assets/galeria11.jpg" alt="Equipe em treinamento in-company de comunicação" loading="lazy"><span class="selo">A|S MENTORIAS</span><figcaption><span class="titulo-post">In-company</span><span class="legenda-post">Equipe em treinamento de comunicação</span></figcaption></figure>
+<figure class="foto-post"><img src="assets/galeria12.jpg" alt="Gravação das Protagonistas do podcast Mentes que Lideram" loading="lazy"><span class="selo">A|S MENTORIAS</span><figcaption><span class="titulo-post">As Protagonistas</span><span class="legenda-post">Gravação do Mentes que Lideram</span></figcaption></figure>
+<figure class="foto-post"><img src="assets/galeria13.jpg" alt="Amanda com convidada em gravação das Protagonistas" loading="lazy"><span class="selo">A|S MENTORIAS</span><figcaption><span class="titulo-post">As Protagonistas</span><span class="legenda-post">Toda história merece ser contada</span></figcaption></figure>
+</div><div class="carrossel-nav"><button class="carrossel-btn carrossel-ant" aria-label="Anterior">&#8249;</button><div class="carrossel-pontos"></div><button class="carrossel-btn carrossel-prox" aria-label="Próximo">&#8250;</button></div></div>
+<h2 style="margin-top:56px">Quem já viveu, <em>conta.</em></h2>
+<p>Depoimentos de alunas, alunos e participantes dos treinamentos, de equipes em treinamento in-company e do evento de comunicação e vendas realizado em parceria com a Isales.</p>
+<div class="carrossel" data-carrossel><div class="carrossel-trilho"><div class="card depo"><p>“Sabe aquela entrevista que você me indicou? Fiz o que você falou: usei os gestos para falar, controlei a ansiedade e nem acredito. Fiquei com a vaga! Estou muito feliz, e só consegui porque você me ajudou com as perguntas e o que responder. Muito obrigada, você é incrível!”</p><p class="quem">Giovana · preparação para entrevista</p></div>
+<div class="card depo"><p>“Apliquei tudo que você passa no curso básico e estou encantada, pois já notei mudanças e, no trabalho, elogiaram uma reunião que conduzi. Até em casa as coisas mudaram. Se eu soubesse antes o poder de persuasão e como aplicar, não teria perdido tantas oportunidades. Gostei bastante da parte do autoconhecimento.”</p><p class="quem">Lilian · Oratória Básica</p></div>
+<div class="card depo"><p>“O treinamento superou minhas expectativas. Como profissional de T.I., nem sempre a comunicação e as vendas fazem parte da minha rotina, então desenvolver a capacidade de me comunicar melhor, apresentar minhas ideias e demonstrar meu valor é algo extremamente importante para minha carreira. Saio do treinamento com muitos aprendizados e uma visão de transformar oportunidades em resultados.”</p><p class="quem">Rafael · evento de comunicação e vendas em parceria com a Isales</p></div>
+<div class="card depo"><p>“Só tenho coisas positivas a dizer sobre o evento. A informação que pautaram foi muito além do superficial. O ponto alto foi a disposição de vocês com perguntas: o evento engajou muito conforme vocês foram fazendo das dúvidas dos visitantes o assunto principal das palestras. Tenho certeza de que todos aprenderam algo novo que refina a atuação profissional.”</p><p class="quem">Lucas · evento de comunicação e vendas em parceria com a Isales</p></div>
+<div class="card depo"><p>“Em 2017, fiz aulas com a Amanda para redação do Enem. Graças a ela, consegui uma nota de 860 na redação, que me fez conseguir a bolsa tão sonhada em odontologia. Agradeço muito todas as aulas, que são didáticas e fizeram com que meu sonho se tornasse realidade.”</p><p class="quem">Estefane · redação do Enem</p></div>
+<div class="card depo"><p>“Eu agradeço a todos vocês, Amanda, Igor e Iago, pelo evento de hoje. Vocês foram incríveis! Fiz várias anotações de ações que vou adotar na minha vida e nas minhas vendas a partir de hoje. Parabéns e muito sucesso!”</p><p class="quem">Adriana · evento de comunicação e vendas em parceria com a Isales</p></div>
+<div class="card depo"><p>“Falar sobre a aula dos 3 mestres nem se fala! Já saí com ideias e cheguei na empresa com mais vontade de crescer e encontrar clientes. Obrigada, equipe Isales!”</p><p class="quem">Cláudia · evento de comunicação e vendas em parceria com a Isales</p></div>
+<div class="card depo"><p>“O treinamento foi extraordinário e superou minhas expectativas. Adquiri muitos aprendizados valiosos e conheci diversas técnicas novas que certamente poderei aplicar na prática, tanto no meu desenvolvimento pessoal quanto profissional. Trouxe reflexões importantes sobre comunicação, relacionamento, postura e estratégias que podem fazer a diferença nos resultados do dia a dia.”</p><p class="quem">Reginaldo · evento de comunicação e vendas em parceria com a Isales</p></div>
+<div class="card depo"><p>“Passando para agradecer pelo conteúdo da palestra de ontem, foi muito bom! Totalmente relevante aos nossos dias e às práticas do cotidiano: conhecimento é poder! Gratidão à Isales e à Amanda, em especial, que nos trouxe ensinamentos comportamentais e mudanças de como se apresentar com maior segurança e assertividade.”</p><p class="quem">Sandra · evento de comunicação e vendas em parceria com a Isales</p></div>
+<div class="card depo"><p>“Gostei demais! Ela ensina de uma forma descontraída e divertida, fazendo com que a gente não fique com aquela insegurança e medo de se apresentar. Vai ajudar muito a equipe a sair da zona de conforto e a conhecer mais a si mesma.”</p><p class="quem">Participante · equipe em treinamento in-company</p></div>
+<div class="card depo"><p>“Gostei demais! A comunicação não é somente uma questão de fala, é todo o contexto: nossas mãos também se expressam e fazem toda a diferença. Muita coisa boa a aprender, estou empolgada!”</p><p class="quem">Participante · equipe em treinamento in-company</p></div>
+<div class="card depo"><p>“Tive aulas com a professora Amanda e ela foi uma das melhores professoras que já tive. Aprendia muito com ela, sempre com muita dedicação e atenção aos alunos. Recomendo muito!”</p><p class="quem">Nicolli · aluna</p></div>
+</div><div class="carrossel-nav"><button class="carrossel-btn carrossel-ant" aria-label="Anterior">&#8249;</button><div class="carrossel-pontos"></div><button class="carrossel-btn carrossel-prox" aria-label="Próximo">&#8250;</button></div></div>
+</div></section>
+
+<section id="livro"><div class="wrap split">
+<div>
+<span class="pill">Coautoria</span>
+<h2>Coautora de <em>“Uma Legião de Líderes”</em></h2>
+<p>Um livro sobre liderança feminina, que reúne vozes de mulheres inspirando outras mulheres. É a mesma convicção que está nos meus programas: quando uma mulher fala com clareza e presença, abre caminho para outras.</p>
+<p style="margin-top:14px">Você pode adquirir o seu exemplar diretamente comigo, com dedicatória personalizada. Eu respondo com valor, forma de pagamento e entrega ou retirada.</p>
+<p style="margin-top:22px"><a class="btn" href="https://wa.me/5511965283606?text=Ol%C3%A1%2C%20Amanda!%20Quero%20um%20exemplar%20do%20livro%20Uma%20Legi%C3%A3o%20de%20L%C3%ADderes.">Quero o meu exemplar</a></p>
+</div>
+<img src="assets/livro.jpg" alt="Amanda com o livro Uma Legião de Líderes">
+</div></section>
+
+<section id="podcast" class="dark"><div class="wrap">
+<div class="podcast-top"><div>
+<span class="pill">Podcast Mentes que Lideram · As Protagonistas</span>
+<h2>Toda mulher tem uma história <em>que merece ser contada.</em></h2>
+<p>Venha ocupar uma cadeira na mesa do Mentes que Lideram: uma conversa sobre a sua trajetória, os seus desafios e as suas conquistas, para inspirar outras mulheres a também ocuparem o seu lugar. As gravações acontecem às terças e sextas à tarde, e você escolhe o local na inscrição:</p>
+</div>
+<img class="logo-podcast" src="assets/logo-podcast.png" alt="Mentes que Lideram by A|S Mentorias — As Protagonistas">
+</div>
+<div class="grid" style="margin-top:24px">
+<div class="card"><img class="local-foto" src="assets/local-alphaville.jpg" alt="Recepção do Edifício Alpha Enterprise, em Alphaville"><span class="tag">Alphaville</span><h3>Edifício Alpha Enterprise</h3><p>Alameda Araguaia, 933</p></div>
+<div class="card"><span class="tag">Cajamar · Portal dos Ipês</span><h3>Av. das Açucenas, 449, sala 5</h3><p>Portal dos Ipês, Cajamar</p></div>
+</div>
+<div class="protagonistas-fotos">
+<img src="assets/protagonistas1.jpg" alt="Amanda com convidada em gravação das Protagonistas">
+<img src="assets/protagonistas2.jpg" alt="Amanda com convidada das Protagonistas">
+<img src="assets/protagonistas3.jpg" alt="Convidada das Protagonistas em gravação do Mentes que Lideram">
+</div>
+<div class="grid">
+<div class="card"><span class="tag">01</span><h3>Inspire outras mulheres</h3><p>A sua virada de chave pode ser exatamente o que outra mulher precisa ouvir para dar o próximo passo.</p></div>
+<div class="card"><span class="tag">02</span><h3>Posicione a sua marca</h3><p>O episódio, as fotos e os vídeos viram conteúdo de autoridade para o seu perfil e para o seu negócio.</p></div>
+<div class="card"><span class="tag">03</span><h3>Conecte-se com líderes</h3><p>Networking com mulheres que também estão construindo, empreendendo e liderando.</p></div>
+</div>
+<div class="split" style="margin-top:44px">
+<img class="logo-investimento" src="assets/logo-podcast.png" alt="Mentes que Lideram by A|S Mentorias — As Protagonistas">
+<div>
+<h3>O que você leva para casa</h3>
+<ul class="check">
+<li>Gravação do episódio em áudio e vídeo</li>
+<li>Fotos e vídeos do episódio para as suas redes</li>
+<li>Um exemplar do livro “Uma Legião de Líderes”</li>
+<li>Coffee break completo durante a recepção</li>
+</ul>
+<p style="margin-top:20px">Seu investimento</p>
+<p class="preco">R$ 149,99</p>
+<p>Taxa colaborativa única, por participante, que cobre produção, fotos e vídeos, livro e coffee break. Separadamente, esses itens somariam cerca de R$ 699,99 em valores de referência.</p>
+<h3 style="margin-top:24px">Como funciona a seleção</h3>
+<p>Você envia a inscrição abaixo; eu leio cada história com carinho e seleciono as participantes. As selecionadas recebem confirmação, data da gravação e dados para pagamento. A vaga é garantida após a confirmação do pagamento; nenhum pagamento é solicitado antes da seleção.</p>
+<p style="margin-top:20px"><a class="btn" href="#inscricao">Quero contar a minha história</a></p>
+</div></div>
+</div></section>
+
+<section id="inscricao"><div class="wrap">
+<span class="pill">Inscrição e interesse</span>
+<h2>Vamos começar a <em>sua jornada?</em></h2>
+<p>Preencha e envie: seu pedido chega direto ao meu WhatsApp, e eu respondo com os próximos passos. Enviar não obriga você a nada.</p>
+<form id="formInteresse">
+<label>Nome completo *<input required name="nome" placeholder="Seu nome"></label>
+<label>WhatsApp com DDD *<input required name="whatsapp" placeholder="(11) 99999-9999"></label>
+<label>E-mail<input type="email" name="email" placeholder="voce@email.com"></label>
+<label>Tenho interesse em *
+<select required name="interesse">
+<option value="">Selecione</option>
+<option>Jovens em Ascensão — turma presencial em Cajamar (jan/fev 2027)</option>
+<option>Primeira em Voz — turma presencial em Cajamar (fev 2027)</option>
+<option>Programas de oratória e presença</option>
+<option>Treinamento para minha empresa</option>
+<option>Mentoria individual</option>
+<option>Podcast Mentes que Lideram — As Protagonistas</option>
+<option>Livro Uma Legião de Líderes</option>
+</select></label>
+<fieldset>
+<legend>Onde você prefere gravar? *</legend>
+<span class="campo-ajuda">Escolha o local de gravação das Protagonistas.</span>
+<div class="local-opcoes">
+<label><input type="radio" name="local_gravacao" value="Alphaville — Edifício Alpha Enterprise, Alameda Araguaia, 933"> <span><strong>Alphaville</strong> — Edifício Alpha Enterprise, Alameda Araguaia, 933</span></label>
+<label><input type="radio" name="local_gravacao" value="Cajamar — Portal dos Ipês, Av. das Açucenas, 449, sala 5"> <span><strong>Cajamar</strong> — Portal dos Ipês, Av. das Açucenas, 449, sala 5</span></label>
+</div>
+</fieldset>
+<fieldset>
+<legend>Você possui alguma restrição alimentar?</legend>
+<span class="campo-ajuda">Para organizarmos o coffee break da gravação das Protagonistas.</span>
+<div class="radio-opcoes">
+<label><input type="radio" name="restricao_alimentar" value="Sim"> Sim</label>
+<label><input type="radio" name="restricao_alimentar" value="Não"> Não</label>
+</div>
+<label>Se sim, qual restrição?<input name="restricao_alimentar_detalhe" placeholder="Ex.: lactose, glúten, vegetariana, alergias" disabled></label>
+</fieldset>
+<label>Conte um pouco do seu momento<textarea name="mensagem" rows="4" placeholder="Qual é o seu maior desafio de comunicação hoje?"></textarea></label>
+<div style="display:flex;gap:12px;flex-wrap:wrap">
+<button class="btn" type="submit">Enviar pelo WhatsApp</button>
+<button class="btn sec" type="button" id="enviarEmail">Enviar por e-mail</button>
+</div>
+<p style="font-size:.9rem;opacity:.8">Prefere e-mail? Use o botão acima ou escreva para <a href="mailto:asmentorias@gmail.com">asmentorias@gmail.com</a>.</p>
+</form>
+</div></section>
+
+<section><div class="wrap">
+<span class="pill">Dúvidas</span>
+<h2>Perguntas <em>frequentes</em></h2>
+<details><summary>Preciso ter experiência em falar em público?</summary><p>Não. Os programas atendem desde quem nunca treinou comunicação até quem já lidera equipes e quer aprimorar a presença.</p></details>
+<details><summary>Enviar o pedido me obriga a algo?</summary><p>Não. O pedido é o primeiro passo para conversarmos. Depois, envio formato, datas e investimento, e você decide com tranquilidade.</p></details>
+<details><summary>Onde acontecem as turmas presenciais?</summary><p>Em Cajamar, no período da manhã. Local, horário, vagas e investimento serão enviados em primeira mão a quem estiver na lista de interesse.</p></details>
+<details><summary>Há programas para jovens?</summary><p>Sim: a turma Jovens em Ascensão, para quem se formou agora no ensino médio. Responsáveis podem fazer o pedido de inscrição.</p></details>
+<details><summary>A inscrição no podcast garante a vaga?</summary><p>Não. As vagas são limitadas e passam por seleção. O pagamento de R$ 149,99 só é feito após a confirmação da sua seleção.</p></details>
+<details><summary>Como adquiro o livro “Uma Legião de Líderes”?</summary><p>Diretamente comigo, com dedicatória personalizada, pelo botão na seção do livro ou pelo formulário acima.</p></details>
+</div></section>
+
+<footer><div class="wrap">
+<img src="assets/logo.png" alt="A|S Mentorias">
+<p>Cultivando mentes, lapidando palavras, forjando futuros.</p>
+<p style="margin-top:12px">WhatsApp <a href="https://wa.me/5511965283606">(11) 96528-3606</a> · <a href="mailto:asmentorias@gmail.com">asmentorias@gmail.com</a> · <a href="https://www.instagram.com/asmentorias.oficial">@asmentorias.oficial</a></p>
+<p style="margin-top:8px">Atendimento presencial em Alphaville e Cajamar · © A|S Mentorias. Todos os direitos reservados.</p>
+</div></footer>
+
+<script>
+(function(){
+var form=document.getElementById('formInteresse');
+var detalhe=form.elements.restricao_alimentar_detalhe;
+function atualizarRestricao(){
+var marcada=form.querySelector('input[name="restricao_alimentar"]:checked');
+var sim=marcada&&marcada.value==='Sim';
+detalhe.disabled=!sim;
+detalhe.required=!!sim;
+if(!sim){detalhe.value='';}
+}
+form.querySelectorAll('input[name="restricao_alimentar"]').forEach(function(radio){
+radio.addEventListener('change',atualizarRestricao);
+});
+function montarTexto(){
+var f=new FormData(form);
+var localGravacao=f.get('local_gravacao');
+var linhaLocal=localGravacao?'\nLocal de gravação: '+localGravacao:'';
+var restricao=f.get('restricao_alimentar');
+var detalheRestricao=(f.get('restricao_alimentar_detalhe')||'').trim();
+var linhaRestricao=restricao?'\nRestrição alimentar: '+restricao+(restricao==='Sim'&&detalheRestricao?' — '+detalheRestricao:''):'';
+return 'Olá, Amanda! Sou '+f.get('nome')+'.\nTenho interesse em: '+f.get('interesse')+'.\nWhatsApp: '+f.get('whatsapp')+(f.get('email')?'\nE-mail: '+f.get('email'):'')+linhaLocal+linhaRestricao+(f.get('mensagem')?'\nMeu momento: '+f.get('mensagem'):'');
+}
+function validar(){
+atualizarRestricao();
+var interesse=form.elements.interesse.value;
+var marcada=form.querySelector('input[name="restricao_alimentar"]:checked');
+var localMarcado=form.querySelector('input[name="local_gravacao"]:checked');
+if(interesse.indexOf('As Protagonistas')!==-1&&!localMarcado){
+alert('Escolha onde você prefere gravar: Alphaville ou Cajamar.');
+form.querySelector('input[name="local_gravacao"]').focus();
+return false;
+}
+if(interesse.indexOf('As Protagonistas')!==-1&&!marcada){
+alert('Conte para a gente: você possui alguma restrição alimentar?');
+form.querySelector('input[name="restricao_alimentar"]').focus();
+return false;
+}
+return form.reportValidity();
+}
+form.addEventListener('submit',function(e){
+e.preventDefault();
+if(!validar()){return;}
+window.open('https://wa.me/5511965283606?text='+encodeURIComponent(montarTexto()),'_blank');
+});
+document.getElementById('enviarEmail').addEventListener('click',function(){
+if(!validar()){return;}
+var assunto='Inscrição/interesse — '+form.elements.interesse.value;
+window.location.href='mailto:asmentorias@gmail.com?subject='+encodeURIComponent(assunto)+'&body='+encodeURIComponent(montarTexto());
+});
+atualizarRestricao();
+})();
+</script>
+
+<script>
+(function(){
+document.querySelectorAll('[data-carrossel]').forEach(function(c){
+var trilho=c.querySelector('.carrossel-trilho');
+var itens=trilho.children.length;
+var pontos=c.querySelector('.carrossel-pontos');
+function porPagina(){var w=trilho.children[0].getBoundingClientRect().width+16;return Math.max(1,Math.round(trilho.clientWidth/w));}
+function paginas(){return Math.max(1,Math.ceil(itens/porPagina()));}
+function paginaAtual(){return Math.min(paginas()-1,Math.round(trilho.scrollLeft/trilho.clientWidth));}
+function desenharPontos(){
+pontos.innerHTML='';
+for(var i=0;i<paginas();i++){(function(i){
+var b=document.createElement('button');b.className='carrossel-ponto'+(i===paginaAtual()?' ativo':'');
+b.setAttribute('aria-label','Ir para o bloco '+(i+1));
+b.addEventListener('click',function(){trilho.scrollTo({left:i*trilho.clientWidth,behavior:'smooth'});});
+pontos.appendChild(b);})(i);}
+}
+c.querySelector('.carrossel-ant').addEventListener('click',function(){trilho.scrollBy({left:-trilho.clientWidth,behavior:'smooth'});});
+c.querySelector('.carrossel-prox').addEventListener('click',function(){trilho.scrollBy({left:trilho.clientWidth,behavior:'smooth'});});
+var t;trilho.addEventListener('scroll',function(){clearTimeout(t);t=setTimeout(desenharPontos,80);});
+window.addEventListener('resize',desenharPontos);
+desenharPontos();
+});
+})();
+</script>
+</body>
+</html>
