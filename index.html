@@ -125,6 +125,23 @@ footer a{color:var(--terra)}
 @media(max-width:620px){.patrocinador{flex-basis:168px;padding:14px 10px 12px}.patrocinador img{height:84px}}
 @media(max-width:900px){.carrossel-trilho>*{flex-basis:calc((100% - 16px)/2)}}
 @media(max-width:620px){.carrossel-trilho>*{flex-basis:86%}.foto-post{height:380px}}
+
+/* ===== Ajuste da seção do podcast (prévia para aprovação) ===== */
+.locais-podcast{align-items:stretch}
+.locais-podcast .card{display:flex;flex-direction:column}
+.locais-podcast .local-foto{margin-bottom:18px}
+.local-sem-foto{height:210px;border-radius:14px;margin-bottom:18px;padding:24px;background:linear-gradient(150deg,#FFF1DD,#f2dcba);color:#372B20;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;text-align:center}
+.local-sem-foto .cidade{font-size:.78rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:#DB734D}
+.local-sem-foto .bairro{font-family:'Playfair Display',serif;font-style:italic;font-size:2rem;line-height:1.2}
+.local-sem-foto .risco{width:44px;height:2px;background:#DB734D;border-radius:2px}
+.protagonistas-fotos img{height:auto;aspect-ratio:8/5;object-fit:cover;display:block}
+.protagonistas-fotos .foto-1{object-position:center 85%}
+.protagonistas-fotos .foto-2{object-position:center 82%}
+.protagonistas-fotos .foto-3{object-position:center 78%}
+.painel-investimento{align-self:stretch;border-radius:26px;padding:48px 38px;background:linear-gradient(160deg,#FFF1DD,#f2dcba);color:#372B20;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:20px;text-align:center;box-shadow:0 18px 44px rgba(0,0,0,.28)}
+.painel-investimento img{height:64px;width:auto}
+.painel-investimento .frase{font-family:'Playfair Display',serif;font-style:italic;font-size:1.65rem;line-height:1.4;max-width:22ch}
+.painel-investimento .quando{font-size:.85rem;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:#DB734D;line-height:1.6}
 </style>
 </head>
 <body>
@@ -260,14 +277,14 @@ footer a{color:var(--terra)}
 </div>
 <img class="logo-podcast" src="assets/logo-podcast.png" alt="Mentes que Lideram by A|S Mentorias — As Protagonistas">
 </div>
-<div class="grid" style="margin-top:24px">
+<div class="grid locais-podcast" style="margin-top:24px">
 <div class="card"><img class="local-foto" src="assets/local-alphaville.jpg" alt="Recepção do Edifício Alpha Enterprise, em Alphaville"><span class="tag">Alphaville</span><h3>Edifício Alpha Enterprise</h3><p>Alameda Araguaia, 933</p></div>
-<div class="card"><span class="tag">Cajamar · Portal dos Ipês</span><h3>Av. das Açucenas, 449, sala 5</h3><p>Portal dos Ipês, Cajamar</p></div>
+<div class="card"><div class="local-sem-foto" aria-hidden="true"><span class="cidade">Cajamar</span><span class="bairro">Portal dos Ipês</span><span class="risco"></span></div><span class="tag">Cajamar · Portal dos Ipês</span><h3>Av. das Açucenas, 449, sala 5</h3><p>Portal dos Ipês, Cajamar</p></div>
 </div>
 <div class="protagonistas-fotos">
-<img src="assets/protagonistas1.jpg" alt="Amanda com convidada em gravação das Protagonistas">
-<img src="assets/protagonistas2.jpg" alt="Amanda com convidada das Protagonistas">
-<img src="assets/protagonistas3.jpg" alt="Convidada das Protagonistas em gravação do Mentes que Lideram">
+<img class="foto-1" src="assets/protagonistas1.jpg" alt="Amanda com convidada em gravação das Protagonistas">
+<img class="foto-2" src="assets/protagonistas2.jpg" alt="Amanda com convidada das Protagonistas">
+<img class="foto-3" src="assets/protagonistas3.jpg" alt="Convidada das Protagonistas em gravação do Mentes que Lideram">
 </div>
 <div class="grid">
 <div class="card"><span class="tag">01</span><h3>Inspire outras mulheres</h3><p>A sua virada de chave pode ser exatamente o que outra mulher precisa ouvir para dar o próximo passo.</p></div>
@@ -275,7 +292,7 @@ footer a{color:var(--terra)}
 <div class="card"><span class="tag">03</span><h3>Conecte-se com líderes</h3><p>Networking com mulheres que também estão construindo, empreendendo e liderando.</p></div>
 </div>
 <div class="split" style="margin-top:44px">
-<img class="logo-investimento" src="assets/logo-podcast.png" alt="Mentes que Lideram by A|S Mentorias — As Protagonistas">
+<div class="painel-investimento"><img src="assets/logo.png" alt="A|S Mentorias"><p class="frase">Cultivando mentes, lapidando palavras, forjando futuros.</p><p class="quando">Gravações às terças e sextas à tarde<br>Alphaville ou Cajamar</p></div>
 <div>
 <h3>O que você leva para casa</h3>
 <ul class="check">
