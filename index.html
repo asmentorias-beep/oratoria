@@ -329,7 +329,7 @@ footer a{color:var(--terra)}
 <option>Podcast Mentes que Lideram — As Protagonistas</option>
 <option>Livro Uma Legião de Líderes</option>
 </select></label>
-<fieldset>
+<fieldset id="campoLocalGravacao" aria-required="true">
 <legend>Onde você prefere gravar? *</legend>
 <span class="campo-ajuda">Escolha o local de gravação das Protagonistas.</span>
 <div class="local-opcoes">
@@ -396,7 +396,15 @@ var detalheRestricao=(f.get('restricao_alimentar_detalhe')||'').trim();
 var linhaRestricao=restricao?'\nRestrição alimentar: '+restricao+(restricao==='Sim'&&detalheRestricao?' — '+detalheRestricao:''):'';
 return 'Olá, Amanda! Sou '+f.get('nome')+'.\nTenho interesse em: '+f.get('interesse')+'.\nWhatsApp: '+f.get('whatsapp')+(f.get('email')?'\nE-mail: '+f.get('email'):'')+linhaLocal+linhaRestricao+(f.get('mensagem')?'\nMeu momento: '+f.get('mensagem'):'');
 }
+function atualizarLocalObrigatorio(){
+var ehPodcast=form.elements.interesse.value.indexOf('As Protagonistas')!==-1;
+form.querySelectorAll('input[name="local_gravacao"]').forEach(function(radio){radio.required=ehPodcast;radio.setAttribute('aria-required',ehPodcast?'true':'false')});
+var campo=document.getElementById('campoLocalGravacao');
+if(campo){campo.setAttribute('aria-required',ehPodcast?'true':'false')}
+}
+form.elements.interesse.addEventListener('change',atualizarLocalObrigatorio);
 function validar(){
+atualizarLocalObrigatorio();
 atualizarRestricao();
 var interesse=form.elements.interesse.value;
 var marcada=form.querySelector('input[name="restricao_alimentar"]:checked');
@@ -424,6 +432,7 @@ var assunto='Inscrição/interesse — '+form.elements.interesse.value;
 window.location.href='mailto:asmentorias@gmail.com?subject='+encodeURIComponent(assunto)+'&body='+encodeURIComponent(montarTexto());
 });
 atualizarRestricao();
+atualizarLocalObrigatorio();
 })();
 </script>
 
