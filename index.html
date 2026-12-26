@@ -142,6 +142,25 @@ footer a{color:var(--terra)}
 .painel-investimento img{height:64px;width:auto}
 .painel-investimento .frase{font-family:'Playfair Display',serif;font-style:italic;font-size:1.65rem;line-height:1.4;max-width:22ch}
 .painel-investimento .quando{font-size:.85rem;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:#DB734D;line-height:1.6}
+
+/* Livros + pop-up Ecoar */
+.livros-ecoar{display:grid;grid-template-columns:280px 1fr;gap:44px;align-items:center;background:var(--branco);border:1px solid #ead9bd;border-radius:24px;padding:40px;margin:34px 0 54px}
+.livros-ecoar img{width:100%;border-radius:14px;box-shadow:0 18px 40px rgba(55,43,32,.22)}
+.livros-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:26px;margin:30px 0 54px}
+.livro-card{background:var(--branco);border:1px solid #ead9bd;border-radius:18px;padding:18px;text-align:left}
+.livro-card img{width:100%;aspect-ratio:2/3;object-fit:cover;border-radius:10px;margin-bottom:14px}
+.livro-card h3{font-size:1.05rem;line-height:1.3;margin-bottom:6px}
+.livro-card p{font-size:.92rem;line-height:1.55}
+.tag-em-breve{display:inline-block;background:#f3e2c8;color:var(--marrom);font-size:.75rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;padding:4px 10px;border-radius:999px;margin-bottom:10px}
+.ecoar-popup-fundo{position:fixed;inset:0;background:rgba(55,43,32,.55);display:flex;align-items:center;justify-content:center;padding:18px;z-index:100}
+.ecoar-popup{background:var(--creme);color:var(--marrom);max-width:680px;width:100%;border-radius:24px;padding:34px;position:relative;display:grid;grid-template-columns:180px 1fr;gap:30px;align-items:center;box-shadow:0 30px 80px rgba(0,0,0,.35);max-height:92vh;overflow:auto}
+.ecoar-popup img{width:100%;border-radius:12px;box-shadow:0 14px 34px rgba(55,43,32,.25)}
+.ecoar-popup h2{line-height:1.3;margin:10px 0 12px}
+.ecoar-popup p{line-height:1.6}
+.ecoar-popup .acoes{display:flex;gap:12px;flex-wrap:wrap;margin-top:22px}
+.ecoar-fechar{position:absolute;top:12px;right:12px;width:42px;height:42px;border-radius:50%;border:1.5px solid var(--marrom);background:var(--branco);color:var(--marrom);font-size:1.3rem;line-height:1;cursor:pointer}
+.ecoar-fechar:focus-visible,.ecoar-popup a:focus-visible{outline:3px solid var(--terra);outline-offset:2px}
+@media(max-width:640px){.livros-ecoar{grid-template-columns:1fr;padding:26px}.livros-ecoar img{max-width:240px;margin:0 auto}.ecoar-popup{grid-template-columns:1fr;padding:26px;text-align:left}.ecoar-popup img{max-width:170px;margin:0 auto}}
 </style>
 </head>
 <body>
@@ -149,7 +168,7 @@ footer a{color:var(--terra)}
 <img src="assets/logo.png" alt="A|S Mentorias">
 <div class="links">
 <a href="#sobre">Sobre</a><a href="#turmas">Turmas presenciais</a><a href="#programas">Programas</a>
-<a href="#eventos">Eventos</a><a href="#livro">Livro</a><a href="#podcast">Podcast</a>
+<a href="#eventos">Eventos</a><a href="#livros">Livros</a><a href="#podcast">Podcast</a>
 <a class="btn" style="padding:9px 20px" href="#inscricao">Quero me inscrever</a>
 </div></nav></div></header>
 
@@ -258,15 +277,38 @@ footer a{color:var(--terra)}
 </div><div class="carrossel-nav"><button class="carrossel-btn carrossel-ant" aria-label="Anterior">&#8249;</button><div class="carrossel-pontos"></div><button class="carrossel-btn carrossel-prox" aria-label="Próximo">&#8250;</button></div></div>
 </div></section>
 
-<section id="livro"><div class="wrap split">
+<section id="livros"><span id="livro"></span><div class="wrap">
+<span class="pill">Livros e e-books</span>
+<h2>Palavras para <em>ecoar</em> todos os dias</h2>
+<p style="max-width:720px">Livros para ler com calma, aplicar na vida real e dar vez à própria voz, um passo de cada vez.</p>
+<div class="livros-ecoar">
+<img src="livros/ecoar-capa.svg" alt="Capa do devocional Ecoar, de Amanda Schurnovski">
+<div>
+<span class="tag-em-breve">Lançamento em preparação</span>
+<h3 style="font-size:1.9rem;line-height:1.3;margin-bottom:12px">Ecoar <em>devocional diário 2027</em></h3>
+<p>Leitura leve para começar o dia com presença: uma página por dia, exercício prático e espaço para anotar, transformando voz, mentalidade e postura ao longo do ano.</p>
+<p style="margin-top:14px">Comece agora pela amostra gratuita com os 7 primeiros dias.</p>
+<p style="margin-top:24px;display:flex;gap:12px;flex-wrap:wrap"><a class="btn" href="livros/ecoar-amostra-7-dias.b64.txt" data-ecoar-amostra>Baixar amostra gratuita de 7 dias</a><a class="btn sec" href="https://wa.me/5511965283606?text=Ol%C3%A1%2C%20Amanda!%20Quero%20entrar%20na%20lista%20de%20lan%C3%A7amento%20do%20Ecoar.">Entrar na lista no WhatsApp</a></p>
+</div></div>
+<h3 style="font-size:1.5rem;line-height:1.3">Coleção <em>Voz Protagonista</em></h3>
+<p style="max-width:720px;margin-top:10px">Cinco e-books para sair do silêncio e ocupar o seu espaço com clareza, conexão e convencimento.</p>
+<div class="livros-grid">
+<div class="livro-card"><img src="livros/profissional-invisivel.svg" alt="Capa de O Profissional Invisível"><span class="tag-em-breve">Em breve</span><h3>O Profissional Invisível</h3><p>Para quem entrega muito e ainda não é visto.</p></div>
+<div class="livro-card"><img src="livros/autoridade-sem-alarde.svg" alt="Capa de Autoridade sem Alarde"><span class="tag-em-breve">Em breve</span><h3>Autoridade sem Alarde</h3><p>Presença firme, sem precisar falar mais alto.</p></div>
+<div class="livro-card"><img src="livros/pitch-90-segundos.svg" alt="Capa de Pitch de 90 Segundos"><span class="tag-em-breve">Em breve</span><h3>Pitch de 90 Segundos</h3><p>Apresente quem você é e o que faz com clareza.</p></div>
+<div class="livro-card"><img src="livros/mensagem-em-ordem.svg" alt="Capa de Mensagem em Ordem"><span class="tag-em-breve">Em breve</span><h3>Mensagem em Ordem</h3><p>Organize a ideia antes de abrir a boca.</p></div>
+<div class="livro-card"><img src="livros/voz-que-convence.svg" alt="Capa de A Voz que Convence"><span class="tag-em-breve">Em breve</span><h3>A Voz que Convence</h3><p>Fale de um jeito que as pessoas escutem até o fim.</p></div>
+</div>
+<div class="split">
 <div>
 <span class="pill">Coautoria</span>
-<h2>Coautora de <em>“Uma Legião de Líderes”</em></h2>
-<p>Um livro sobre liderança feminina, que reúne vozes de mulheres inspirando outras mulheres. É a mesma convicção que está nos meus programas: quando uma mulher fala com clareza e presença, abre caminho para outras.</p>
+<h3 style="font-size:1.7rem;line-height:1.3;margin:12px 0">Coautora de <em>“Uma Legião de Líderes”</em></h3>
+<p>Um livro sobre liderança feminina, que reúne vozes de mulheres inspirando outras mulheres. No capítulo <strong>Processos</strong>, Amanda compartilha a sua trajetória. É a mesma convicção que está nos meus programas: quando uma mulher fala com clareza e presença, abre caminho para outras.</p>
 <p style="margin-top:14px">Você pode adquirir o seu exemplar diretamente comigo, com dedicatória personalizada. Eu respondo com valor, forma de pagamento e entrega ou retirada.</p>
 <p style="margin-top:22px"><a class="btn" href="https://wa.me/5511965283606?text=Ol%C3%A1%2C%20Amanda!%20Quero%20um%20exemplar%20do%20livro%20Uma%20Legi%C3%A3o%20de%20L%C3%ADderes.">Quero o meu exemplar</a></p>
 </div>
-<img src="assets/livro.jpg" alt="Amanda com o livro Uma Legião de Líderes">
+<img src="assets/livro.jpg" alt="Amanda com o livro Uma Legião de Líderes" style="width:100%;border-radius:18px">
+</div>
 </div></section>
 
 <section id="podcast" class="dark"><div class="wrap">
@@ -480,6 +522,48 @@ caixa.addEventListener('touchend',function(){toqueTimer=setTimeout(function(){if
 caixa.addEventListener('pointerdown',function(){caixa.classList.add('pausado');});
 caixa.addEventListener('pointerup',function(){if(!pausadoManual){caixa.classList.remove('pausado');}});
 aplicar();
+})();
+</script>
+<div class="ecoar-popup-fundo" id="ecoar-popup" hidden>
+<div class="ecoar-popup" role="dialog" aria-modal="true" aria-labelledby="ecoar-popup-titulo">
+<button class="ecoar-fechar" type="button" aria-label="Fechar pop-up do Ecoar" data-ecoar-fechar>&times;</button>
+<img src="livros/ecoar-capa.svg" alt="Capa do devocional Ecoar">
+<div>
+<span class="tag-em-breve">Lançamento em preparação</span>
+<h2 id="ecoar-popup-titulo">Ecoar está <em>chegando</em></h2>
+<p>Meu devocional diário de 2027: leitura leve, exercício prático e uma página por dia para transformar voz, mentalidade e presença.</p>
+<div class="acoes"><a class="btn" href="livros/ecoar-amostra-7-dias.b64.txt" data-ecoar-amostra>Baixar amostra gratuita de 7 dias</a><a class="btn sec" href="https://wa.me/5511965283606?text=Ol%C3%A1%2C%20Amanda!%20Quero%20entrar%20na%20lista%20de%20lan%C3%A7amento%20do%20Ecoar.">Lista no WhatsApp</a></div>
+</div></div></div>
+<script>
+(function(){
+  // Download da amostra (PDF guardado em base64 no repositório)
+  document.querySelectorAll('[data-ecoar-amostra]').forEach(function(a){
+    a.addEventListener('click',function(ev){
+      ev.preventDefault();
+      var original=a.textContent; a.textContent='Preparando download…';
+      fetch('livros/ecoar-amostra-7-dias.b64.txt').then(function(r){return r.text()}).then(function(b64){
+        var bin=atob(b64.trim()), bytes=new Uint8Array(bin.length);
+        for(var i=0;i<bin.length;i++) bytes[i]=bin.charCodeAt(i);
+        var url=URL.createObjectURL(new Blob([bytes],{type:'application/pdf'}));
+        var link=document.createElement('a'); link.href=url; link.download='ecoar-amostra-7-dias.pdf';
+        document.body.appendChild(link); link.click(); link.remove();
+        setTimeout(function(){URL.revokeObjectURL(url)},4000);
+        a.textContent=original;
+      }).catch(function(){a.textContent=original; window.location.href=a.href;});
+    });
+  });
+  // Pop-up Ecoar: uma vez por sessão
+  var fundo=document.getElementById('ecoar-popup');
+  if(!fundo) return;
+  try{ if(sessionStorage.getItem('ecoar-popup-fechado')) return; }catch(e){}
+  fundo.hidden=false;
+  var fechar=fundo.querySelector('[data-ecoar-fechar]');
+  function fecharPopup(){ fundo.hidden=true; try{sessionStorage.setItem('ecoar-popup-fechado','1')}catch(e){} document.removeEventListener('keydown',aoTeclar); }
+  function aoTeclar(ev){ if(ev.key==='Escape') fecharPopup(); }
+  fechar.addEventListener('click',fecharPopup);
+  fundo.addEventListener('click',function(ev){ if(ev.target===fundo) fecharPopup(); });
+  document.addEventListener('keydown',aoTeclar);
+  fechar.focus();
 })();
 </script>
 </body>
