@@ -152,13 +152,14 @@ footer a{color:var(--terra)}
 .livro-card h3{font-size:1.05rem;line-height:1.3;margin-bottom:6px}
 .livro-card p{font-size:.92rem;line-height:1.55}
 .tag-em-breve{display:inline-block;background:#f3e2c8;color:var(--marrom);font-size:.75rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;padding:4px 10px;border-radius:999px;margin-bottom:10px}
+.ecoar-popup-fundo[hidden]{display:none!important}
 .ecoar-popup-fundo{position:fixed;inset:0;background:rgba(55,43,32,.55);display:flex;align-items:center;justify-content:center;padding:18px;z-index:100}
 .ecoar-popup{background:var(--creme);color:var(--marrom);max-width:680px;width:100%;border-radius:24px;padding:34px;position:relative;display:grid;grid-template-columns:180px 1fr;gap:30px;align-items:center;box-shadow:0 30px 80px rgba(0,0,0,.35);max-height:92vh;overflow:auto}
 .ecoar-popup img{width:100%;border-radius:12px;box-shadow:0 14px 34px rgba(55,43,32,.25)}
 .ecoar-popup h2{line-height:1.3;margin:10px 0 12px}
 .ecoar-popup p{line-height:1.6}
 .ecoar-popup .acoes{display:flex;gap:12px;flex-wrap:wrap;margin-top:22px}
-.ecoar-fechar{position:absolute;top:12px;right:12px;width:42px;height:42px;border-radius:50%;border:1.5px solid var(--marrom);background:var(--branco);color:var(--marrom);font-size:1.3rem;line-height:1;cursor:pointer}
+.ecoar-fechar{z-index:5;cursor:pointer;position:absolute;top:12px;right:12px;width:42px;height:42px;border-radius:50%;border:1.5px solid var(--marrom);background:var(--branco);color:var(--marrom);font-size:1.3rem;line-height:1;cursor:pointer}
 .ecoar-fechar:focus-visible,.ecoar-popup a:focus-visible{outline:3px solid var(--terra);outline-offset:2px}
 @media(max-width:640px){.livros-ecoar{grid-template-columns:1fr;padding:26px}.livros-ecoar img{max-width:240px;margin:0 auto}.ecoar-popup{grid-template-columns:1fr;padding:26px;text-align:left}.ecoar-popup img{max-width:170px;margin:0 auto}}
 </style>
@@ -557,9 +558,9 @@ aplicar();
   var fundo=document.getElementById('ecoar-popup');
   if(!fundo) return;
   try{ if(sessionStorage.getItem('ecoar-popup-fechado')) return; }catch(e){}
-  fundo.hidden=false;
+  fundo.hidden=false; fundo.style.display='flex'; fundo.classList.add('aberto'); fundo.removeAttribute('aria-hidden');
   var fechar=fundo.querySelector('[data-ecoar-fechar]');
-  function fecharPopup(){ fundo.hidden=true; try{sessionStorage.setItem('ecoar-popup-fechado','1')}catch(e){} document.removeEventListener('keydown',aoTeclar); }
+  function fecharPopup(){ fundo.hidden=true; fundo.style.display='none'; fundo.classList.remove('aberto'); fundo.setAttribute('aria-hidden','true'); try{sessionStorage.setItem('ecoar-popup-fechado','1')}catch(e){} document.removeEventListener('keydown',aoTeclar); }
   function aoTeclar(ev){ if(ev.key==='Escape') fecharPopup(); }
   fechar.addEventListener('click',fecharPopup);
   fundo.addEventListener('click',function(ev){ if(ev.target===fundo) fecharPopup(); });
