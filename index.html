@@ -177,6 +177,21 @@ footer a{color:var(--terra)}
 .selo-inicio-card{display:inline-block;background:var(--terra);color:#fff;font-weight:700;font-size:1.02rem;letter-spacing:.02em;border-radius:999px;padding:9px 18px;margin:10px 0 4px}
 .card-destaque{border:2px solid var(--terra)!important;box-shadow:0 10px 30px rgba(219,115,77,.25)}
 .selo-exclusivo{display:inline-block;background:var(--terra);color:#fff;border-radius:999px;padding:5px 14px;font-size:.78rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase}
+
+.carrossel-protagonistas{margin:36px 0 8px}
+.carrossel-protagonistas h3{font-size:1.35rem;margin-bottom:6px}
+.carrossel-protagonistas .car-sub{opacity:.85;margin-bottom:18px}
+.car-viewport{overflow:hidden;border-radius:18px}
+.car-track{display:flex;transition:transform .45s ease}
+.car-slide{min-width:100%;margin:0;background:#2b2016}
+.car-slide img{width:100%;height:auto;display:block;object-fit:contain;background:#2b2016}
+.car-slide figcaption{padding:14px 18px;font-weight:600;text-align:center;color:#FFF1DD}
+.car-nav{display:flex;align-items:center;justify-content:center;gap:16px;margin-top:16px}
+.car-btn{width:44px;height:44px;border-radius:999px;border:1.5px solid #FFF1DD;background:transparent;color:#FFF1DD;font-size:1.25rem;cursor:pointer;line-height:1}
+.car-dots{display:flex;gap:8px;flex-wrap:wrap;justify-content:center}
+.car-dot{width:11px;height:11px;border-radius:999px;border:none;background:rgba(255,241,221,.35);cursor:pointer;padding:0}
+.car-dot.ativo{background:#DB734D}
+@media(max-width:640px){.car-slide figcaption{font-size:.95rem}}
 </style>
 </head>
 <body>
@@ -352,11 +367,34 @@ footer a{color:var(--terra)}
 <div class="card"><img class="local-foto" src="assets/local-alphaville.jpg" alt="Recepção do Edifício Alpha Enterprise, em Alphaville"><span class="tag">Alphaville</span><h3>Edifício Alpha Enterprise</h3><p>Alameda Araguaia, 933</p></div>
 <div class="card"><div class="local-sem-foto" aria-hidden="true"><span class="cidade">Cajamar</span><span class="bairro">Portal dos Ipês</span><span class="risco"></span></div><span class="tag">Cajamar · Portal dos Ipês</span><h3>Av. das Açucenas, 449, Portal dos Ipês, Cajamar</h3><p>Sala 5</p></div>
 </div>
-<div class="protagonistas-fotos">
-<img class="foto-1" src="assets/protagonistas1.jpg" alt="Amanda com convidada em gravação das Protagonistas">
-<img class="foto-2" src="assets/protagonistas2.jpg" alt="Amanda com convidada das Protagonistas">
-<img class="foto-3" src="assets/protagonistas3.jpg" alt="Convidada das Protagonistas em gravação do Mentes que Lideram">
+<div class="carrossel-protagonistas">
+<h3>Quem já sentou <em>nessa cadeira</em></h3>
+<p class="car-sub">As protagonistas que já contaram a própria história no Mentes que Lideram. Arraste pelas setas e imagine a sua foto aqui.</p>
+<div class="car-viewport"><div class="car-track" id="car-track">
+<figure class="car-slide"><img data-b64="protagonistas/ep1.b64.txt" alt="Capa do episódio EP1 · Rosilene Alves do podcast Mentes que Lideram"><figcaption>EP1 · Rosilene Alves</figcaption></figure>
+<figure class="car-slide"><img data-b64="protagonistas/ep2.b64.txt" alt="Capa do episódio EP2 · Cris Araya do podcast Mentes que Lideram"><figcaption>EP2 · Cris Araya</figcaption></figure>
+<figure class="car-slide"><img data-b64="protagonistas/ep3.b64.txt" alt="Capa do episódio EP3 · Silvane Koch do podcast Mentes que Lideram"><figcaption>EP3 · Silvane Koch</figcaption></figure>
+<figure class="car-slide"><img data-b64="protagonistas/ep4.b64.txt" alt="Capa do episódio EP4 · Paula Cris do podcast Mentes que Lideram"><figcaption>EP4 · Paula Cris</figcaption></figure>
+<figure class="car-slide"><img data-b64="protagonistas/ep5.b64.txt" alt="Capa do episódio EP5 · Adriana Valete do podcast Mentes que Lideram"><figcaption>EP5 · Adriana Valete</figcaption></figure>
+<figure class="car-slide"><img data-b64="protagonistas/ep6.b64.txt" alt="Capa do episódio EP6 · Giseli Costa do podcast Mentes que Lideram"><figcaption>EP6 · Giseli Costa</figcaption></figure>
+<figure class="car-slide"><img data-b64="protagonistas/ep7.b64.txt" alt="Capa do episódio EP7 · Kelly Custódio e Adriana Valete do podcast Mentes que Lideram"><figcaption>EP7 · Kelly Custódio e Adriana Valete</figcaption></figure>
+<figure class="car-slide"><img data-b64="protagonistas/ep8.b64.txt" alt="Capa do episódio EP8 · Silvane Koch e Silvia Lez do podcast Mentes que Lideram"><figcaption>EP8 · Silvane Koch e Silvia Lez</figcaption></figure>
+</div></div>
+<div class="car-nav"><button class="car-btn" id="car-prev" aria-label="Episódio anterior">&#8592;</button><div class="car-dots" id="car-dots"></div><button class="car-btn" id="car-next" aria-label="Próximo episódio">&#8594;</button></div>
 </div>
+<script>
+(function(){
+var track=document.getElementById('car-track');if(!track)return;
+var slides=track.children,dots=document.getElementById('car-dots'),i=0;
+for(var k=0;k<slides.length;k++){(function(n){var d=document.createElement('button');d.className='car-dot';d.setAttribute('aria-label','Ir para o episódio '+(n+1));d.onclick=function(){go(n)};dots.appendChild(d);})(k);}
+function go(n){i=(n+slides.length)%slides.length;track.style.transform='translateX(-'+(i*100)+'%)';for(var k=0;k<dots.children.length;k++)dots.children[k].classList.toggle('ativo',k===i);}
+document.getElementById('car-prev').onclick=function(){go(i-1)};
+document.getElementById('car-next').onclick=function(){go(i+1)};
+var x0=null;track.addEventListener('touchstart',function(e){x0=e.touches[0].clientX});track.addEventListener('touchend',function(e){if(x0===null)return;var dx=e.changedTouches[0].clientX-x0;if(Math.abs(dx)>40)go(i+(dx<0?1:-1));x0=null;});
+document.querySelectorAll('img[data-b64]').forEach(function(img){fetch(img.getAttribute('data-b64')).then(function(r){return r.text()}).then(function(t){img.src='data:image/jpeg;base64,'+t.trim();});});
+go(0);
+})();
+</script>
 <div class="grid">
 <div class="card"><span class="tag">01</span><h3>Inspire outras mulheres</h3><p>A sua virada de chave pode ser exatamente o que outra mulher precisa ouvir para dar o próximo passo.</p></div>
 <div class="card"><span class="tag">02</span><h3>Posicione a sua marca</h3><p>O episódio, as fotos e os vídeos viram conteúdo de autoridade para o seu perfil e para o seu negócio.</p></div>
